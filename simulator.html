@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>預金・借入シミュレーター｜銀行金利ナビ</title>
+<meta name="description" content="金額・金利・期間を入れるだけで、預金は税引後（手取り）の利息、借入は利息額を計算。主要商品のプリセットで横並び比較もできます。利息への税金20.315%対応。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="inner">
+    <div class="logo"><a href="index.html">銀行金利ナビ</a></div>
+    <div class="tagline">高金利預金と借入金利を「手取り」で比べるサイト</div>
+  </div>
+</header>
+<nav class="gnav">
+  <div class="inner">
+    <a href="index.html">預金ランキング</a>
+    <a href="index.html#matrix">計算事例マトリクス</a>
+    <a href="index.html#bonus">特典・キャンペーン</a>
+    <a href="index.html#history">金利改定履歴</a>
+    <a href="loan.html">借入（カードローン）</a>
+    <a href="simulator.html" class="current">シミュレーター</a>
+  </div>
+</nav>
+<main>
+<h1>預金・借入シミュレーター</h1>
+<p class="lead">金額・金利・期間を入れると、預金は<strong>税引後（手取り）の利息</strong>、借入は<strong>利息額</strong>を計算します。預金は最大4件まで並べて比較できます。商品を選ぶと、2026年11月27日時点の金利が自動で入ります。</p>
+<div class="notice">計算の前提：預金の利息には税金<strong>20.315%</strong>がかかります（税引後 ＝ 税引前 × 0.79685）。単利計算の概算で、実際の受取額は各銀行の日割り計算・端数処理により数円〜数十円前後します。普通預金は残高が一定だった場合の単純計算です。</div>
+
+<h2>預金シミュレーター（税引後の手取り）</h2>
+<div class="sim" id="deposit-sim">
+  <div id="dep-rows"></div>
+  <button type="button" class="sub" id="dep-add">＋ 比較する商品を追加（最大4件）</button>
+  <button type="button" class="calc" id="dep-calc">税引後の利息を計算する</button>
+  <div id="dep-result"></div>
+</div>
+
+<h2>借入シミュレーター（利息額）</h2>
+<div class="sim" id="loan-sim">
+  <div class="row3">
+    <div>
+      <label for="loan-amount">借入額（円）</label>
+      <input type="number" id="loan-amount" value="100000" min="0" step="1000">
+    </div>
+    <div>
+      <label for="loan-rate">金利（年率・%）</label>
+      <input type="number" id="loan-rate" value="18.0" min="0" step="0.1">
+    </div>
+    <div>
+      <label for="loan-days">借りる日数（日）</label>
+      <input type="number" id="loan-days" value="30" min="0" step="1">
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="loan-preset">商品プリセット（金利を自動入力）</label>
+      <select id="loan-preset">
+        <option value="">手入力</option>
+        <option value="18.0">プロミス／アイフル 上限（年18.0%）</option>
+        <option value="15.0">消費者金融 100万円以上の上限（年15.0%）</option>
+        <option value="14.6">三菱UFJ銀行 バンクイック 上限（年14.6%）</option>
+        <option value="14.5">三井住友銀行／楽天銀行 上限（年14.5%）</option>
+        <option value="14.0">みずほ銀行 上限（年14.0%）</option>
+        <option value="13.8">オリックス銀行 新規申込分の上限（年13.8%）</option>
+      </select>
+    </div>
+    <div>
+      <label for="loan-free">無利息の日数（日）</label>
+      <input type="number" id="loan-free" value="0" min="0" step="1">
+    </div>
+  </div>
+  <button type="button" class="calc" id="loan-calc">利息を計算する</button>
+  <div id="loan-result"></div>
+  <p class="kome">※無利息の日数を入れると、その日数分の利息を差し引いて計算します。無利息の起算日（契約日の翌日か、初回利用日の翌日か）は商品で異なります。<a href="loan.html">借入ページの無利息比較表</a>を確認してください。</p>
+</div>
+
+<h2>早見表（このページの計算の元データ）</h2>
+<p>シミュレーターのプリセットに使っている金利は、<a href="index.html">預金ランキング</a>と<a href="loan.html">借入ページ</a>に掲載した2026年11月27日時点の公式確認値です。代表的な組み合わせの結果は各ページのマトリクス・早見表でも確認できます。</p>
+<ul>
+<li>預金：100万円・1年の税引後利息は、年2.20%で約17,531円、年1.85%で約14,742円、年1.20%で約9,562円、年0.50%で約3,984円</li>
+<li>借入：10万円・30日の利息は、年18.0%で約1,479円、年14.5%で約1,192円、年13.8%で約1,134円</li>
+</ul>
+
+<p style="margin-top:28px">あわせて読む：<a href="index.html">預金ランキング</a>｜<a href="loan.html">借入（カードローン）の金利比較</a></p>
+</main>
+<footer class="site">
+  <div class="inner">
+    <p><strong>銀行金利ナビ</strong>｜このシミュレーターは概算計算です。実際の利息・受取額は各金融機関の計算方法により異なります。金利は2026年11月27日時点のものです。お申し込みの前に、必ず各社の公式サイトで最新の内容をご確認ください。</p>
+    <p>このサイトのリンクは各銀行・各社の公式サイトへの直接リンクです。</p>
+  </div>
+</footer>
+<script src="js/simulator.js"></script>
+</body>
+</html>

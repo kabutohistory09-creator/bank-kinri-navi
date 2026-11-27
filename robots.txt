@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kabutohistory09-creator.github.io/bank-kinri-navi/sitemap.xml
